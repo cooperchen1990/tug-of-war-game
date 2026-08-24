@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用鍵盤連打速度擊敗電腦的拔河遊戲">
+  <title>拔河大對決</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">繩</span><span>拔河大對決</span></div>
+      <div class="controls">
+        <label for="difficulty">難度</label>
+        <select id="difficulty">
+          <option value="easy">輕鬆</option>
+          <option value="normal" selected>標準</option>
+          <option value="hard">高手</option>
+        </select>
+        <button id="soundBtn" class="icon-btn" aria-label="切換音效">♪</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">KEYBOARD SPEED BATTLE</p>
+      <h1>快手，<em>決勝負。</em></h1>
+      <p class="subtitle">連續敲擊空白鍵，把紅旗拉進你的領地。</p>
+    </section>
+
+    <section class="scoreboard" aria-label="比賽資訊">
+      <div class="team player-team">
+        <span class="team-dot"></span>
+        <div><small>挑戰者</small><strong>你</strong></div>
+        <b id="playerPower">0</b>
+      </div>
+      <div class="round-info"><small>最佳連擊</small><strong id="bestCombo">0</strong></div>
+      <div class="team cpu-team">
+        <b id="cpuPower">0</b>
+        <div><small>守擂者</small><strong>電腦</strong></div>
+        <span class="team-dot"></span>
+      </div>
+    </section>
+
+    <section class="arena" id="arena">
+      <div class="crowd" aria-hidden="true"></div>
+      <div class="lane">
+        <div class="win-zone left-zone"><span>你的領地</span></div>
+        <div class="center-line"><span>0</span></div>
+        <div class="win-zone right-zone"><span>電腦領地</span></div>
+        <div class="rope" id="rope">
+          <div class="rope-line"></div>
+          <div class="player character" aria-label="玩家角色"><span class="head">●</span><span class="body">人</span></div>
+          <div class="flag"><span></span></div>
+          <div class="cpu character" aria-label="電腦角色"><span class="head">●</span><span class="body">人</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="action-panel">
+      <div class="combo-wrap">
+        <span>COMBO</span><strong id="combo">0</strong><i id="comboBar"></i>
+      </div>
+      <button id="tapButton" class="tap-button" aria-label="拉繩">
+        <kbd>SPACE</kbd><span>連打拉繩</span><small>也可使用 A / D / ← / →</small>
+      </button>
+      <div class="status" id="status" aria-live="polite">按「開始比賽」準備挑戰</div>
+      <button id="startBtn" class="start-button">開始比賽 <span>→</span></button>
+    </section>
+  </main>
+
+  <div class="countdown" id="countdown" aria-live="assertive"></div>
+  <dialog id="resultDialog">
+    <p id="resultEyebrow">MATCH COMPLETE</p>
+    <h2 id="resultTitle">你贏了！</h2>
+    <p id="resultText"></p>
+    <div class="result-stats">
+      <div><strong id="totalHits">0</strong><span>總敲擊</span></div>
+      <div><strong id="maxCombo">0</strong><span>最高連擊</span></div>
+    </div>
+    <div class="result-actions">
+      <button id="againBtn">再戰一場</button>
+      <button id="restBtn" class="secondary-button">先休息一下</button>
+    </div>
+  </dialog>
+  <script src="game.js"></script>
+</body>
+</html>
